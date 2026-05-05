@@ -1,0 +1,6 @@
+{
+  "name": "Rentit",
+  "description": "A 2-sided peer-to-peer renting platform for high-value consumer goods, featuring AI-powered pricing and a built-in trust engine.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}

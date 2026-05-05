@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Public profile information for a user.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "trustScore": { "type": "number" },
+        "userLevel": { "type": "string", "enum": ["Novice", "Intermediate", "Pro"] },
+        "verifiedLinkedIn": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["displayName", "trustScore", "userLevel", "createdAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private PII and sensitive information for a user.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "deviceId": { "type": "string" },
+        "isBanned": { "type": "boolean" }
+      },
+      "required": ["email", "isBanned"]
+    },
+    "Listing": {
+      "title": "Listing",
+      "description": "An item listed for rent.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "pricePerDay": { "type": "number" },
+        "originalCost": { "type": "number" },
+        "location": { "type": "object" },
+        "imageUrl": { "type": "string" },
+        "isForPurchase": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "tier": { "type": "number", "enum": [1, 2, 3] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "pricePerDay", "status", "tier", "createdAt"]
+    },
+    "Rental": {
+      "title": "Rental",
+      "description": "A rental transaction between a lender and a renter.",
+      "type": "object",
+      "properties": {
+        "listingId": { "type": "string" },
+        "renterId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "totalPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "active", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["listingId", "renterId", "ownerId", "startDate", "endDate", "totalPrice", "status", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "A notification sent to a user.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "data": { "type": "object" },
+        "read": { "type": "boolean" },
+        "viewed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "type", "title", "message", "read", "viewed", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Public user profiles."
+    },
+    "/users/{userId}/private/info": {
+      "schema": "UserPrivate",
+      "description": "Sensitive user data."
+    },
+    "/listings/{listingId}": {
+      "schema": "Listing",
+      "description": "Rental listings."
+    },
+    "/rentals/{rentalId}": {
+      "schema": "Rental",
+      "description": "Rental transactions."
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "User notifications."
+    }
+  }
+}
